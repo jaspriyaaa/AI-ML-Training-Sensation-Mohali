@@ -1,4 +1,4 @@
-# 🌳 Day 23: Decision Trees
+# 🌳 Day 15: Decision Trees
 
 > **AI/ML Training Program – Day 15**
 >
