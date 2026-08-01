@@ -1,4 +1,4 @@
-# 🌳 Day 15: Decision Trees
+# 🌳 Day 23: Decision Trees
 
 > **AI/ML Training Program – Day 15**
 >
@@ -277,4 +277,4 @@ A graph comparing training and testing accuracy helps visualize the **bias-varia
 
 # ✅ Conclusion
 
-Day 15 focused on understanding **Decision Trees**, one of the most intuitive machine learning algorithms. The session covered data preprocessing, tree construction, visualization, overfitting, and hyperparameter tuning using the Titanic Survival Prediction dataset. These concepts provide a strong foundation for advanced ensemble techniques such as Random Forests.
+Day 23 focused on understanding **Decision Trees**, one of the most intuitive machine learning algorithms. The session covered data preprocessing, tree construction, visualization, overfitting, and hyperparameter tuning using the Titanic Survival Prediction dataset. These concepts provide a strong foundation for advanced ensemble techniques such as Random Forests.
