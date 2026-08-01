@@ -1,8 +1,8 @@
-# 📝 Day 17 – Exercises & Solutions | Decision Trees & Random Forests
+# 📝 Day 19 – Exercises & Solutions | Decision Trees & Random Forests
 
 <div align="center">
 
-## 🚀 AI/ML Training Program – Day 17
+## 🚀 AI/ML Training Program – Day 19
 
 **Hands-on Practice with Decision Trees & Random Forests**
 
@@ -14,7 +14,7 @@
 
 # 📖 Overview
 
-Day 17 focused on strengthening the concepts learned in the previous sessions through practical implementation. The notebook includes four exercises that demonstrate how different hyperparameters influence model performance, how to identify the most important features, and how Decision Trees and Random Forests classify data.
+Day 19 focused on strengthening the concepts learned in the previous sessions through practical implementation. The notebook includes four exercises that demonstrate how different hyperparameters influence model performance, how to identify the most important features, and how Decision Trees and Random Forests classify data.
 
 These exercises provide hands-on experience with model optimization and interpretation using Scikit-learn.
 
@@ -307,5 +307,5 @@ These exercises strengthened my understanding of model optimization and performa
 
 # ✅ Conclusion
 
-Day 17 was dedicated to implementing practical exercises on **Decision Trees** and **Random Forests**. Through hyperparameter tuning, feature importance analysis, and decision boundary visualization, I gained practical experience in improving model performance and understanding how ensemble learning techniques enhance predictive accuracy. These exercises reinforced the concepts learned during Days 15 and 16 and provided valuable hands-on exposure to real-world machine learning workflows.
+Day 19 was dedicated to implementing practical exercises on **Decision Trees** and **Random Forests**. Through hyperparameter tuning, feature importance analysis, and decision boundary visualization, I gained practical experience in improving model performance and understanding how ensemble learning techniques enhance predictive accuracy. These exercises reinforced the concepts learned during Days 15 and 16 and provided valuable hands-on exposure to real-world machine learning workflows.
 
