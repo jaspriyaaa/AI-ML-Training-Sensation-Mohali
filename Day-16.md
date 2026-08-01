@@ -1,192 +1,171 @@
-# 🌲 Day 16 – Random Forests
 
-## 📌 Overview
+# ⚙️ Day 16: Decision Trees – Overfitting, Regularization & Hyperparameter Tuning
 
-Day 16 focused on **Random Forests**, an advanced **ensemble learning algorithm** that combines multiple Decision Trees to produce more accurate and reliable predictions. Unlike a single Decision Tree, Random Forest builds several trees using different subsets of the training data and combines their predictions through majority voting. This approach reduces overfitting, improves generalization, and delivers better performance on unseen data.
-
-In this session, I learned how Random Forest works, trained a Random Forest classifier on the Titanic Survival Prediction dataset, analyzed feature importance, and compared its performance with Logistic Regression and Decision Tree models.
-
----
-
-# 🎯 Learning Objectives
-
-* Understand the concept of Ensemble Learning.
-* Learn Bootstrap Aggregation (Bagging).
-* Understand Random Feature Selection.
-* Train a Random Forest classifier.
-* Evaluate Random Forest performance.
-* Understand Feature Importance.
-* Compare Random Forest with Logistic Regression.
-* Compare multiple Machine Learning classifiers.
+> **AI/ML Training Program – Day 16**
+>
+> Today, I continued learning about Decision Trees by exploring overfitting, regularization, and hyperparameter tuning. Using the Titanic Survival Prediction dataset, I compared training and testing performance, explored techniques to control tree complexity, and evaluated different tree depths to improve model generalization.
 
 ---
 
-# 🌳 Section 1: Ensemble Methods — Random Forests
+## 📌 Learning Objectives
 
-Random Forest is an **ensemble learning algorithm** that builds multiple Decision Trees instead of relying on a single tree. Each tree is trained independently, and the final prediction is obtained by combining the predictions of all trees. This approach reduces the chances of overfitting and improves the model's ability to generalize to new data.
-
-## 🔄 Working Process
-
-### 1️⃣ Bootstrap Sampling (Bagging)
-
-Each Decision Tree is trained on a different random subset of the training dataset. These subsets are created by sampling the data **with replacement**, meaning the same sample may appear multiple times in one subset while others may be excluded.
-
-This process introduces diversity among the trees and helps reduce model variance.
+- Understand overfitting in Decision Trees.
+- Compare training and testing accuracy.
+- Learn Decision Tree regularization techniques.
+- Understand Decision Tree hyperparameters.
+- Perform hyperparameter tuning.
+- Understand the bias-variance trade-off.
+- Evaluate model performance.
 
 ---
 
-### 2️⃣ Random Feature Selection
+## 📂 Dataset
 
-Instead of considering all available features at every split, Random Forest randomly selects a subset of features for each Decision Tree.
+**Dataset Used:** Titanic Survival Prediction Dataset
 
-This ensures that every tree learns different patterns from the data, making the overall model more robust and reducing correlation among individual trees.
+**Target Variable:**
+- Survived
 
----
-
-### 3️⃣ Majority Voting
-
-After all Decision Trees make their predictions, the Random Forest combines the results using **majority voting**.
-
-For classification tasks, the class that receives the highest number of votes becomes the final prediction.
-
-This ensemble approach generally produces more accurate and stable predictions than a single Decision Tree.
-
----
-
-## ✅ Advantages of Random Forest
-
-* Higher prediction accuracy.
-* Lower model variance.
-* Better generalization on unseen data.
-* Reduced risk of overfitting.
-* More stable and reliable predictions.
-* Works effectively on large and complex datasets.
-* Provides feature importance for model interpretation.
+**Features Used:**
+- Pclass
+- Age
+- Fare
+- SibSp
+- Parch
+- IsFemale
 
 ---
 
-# 🌲 Section 2: Fitting a Random Forest Classifier
+## 🌲 Section 1: Understanding Overfitting
 
-The notebook trains a Random Forest model using the **RandomForestClassifier** from Scikit-learn.
+Analyzed how an unconstrained Decision Tree can overfit the training data.
 
-### Model Configuration
+### What is Overfitting?
 
-* **n_estimators = 100**
+Overfitting occurs when a model learns the training data too closely, including noise and unnecessary patterns, resulting in poor performance on unseen data.
 
-  * Builds 100 Decision Trees.
+### Observation
 
-* **max_depth = 5**
+- Training accuracy became very high.
+- The tree became deeper and more complex.
+- Testing accuracy did not improve proportionally.
+- The model struggled to generalize to unseen data.
 
-  * Restricts the maximum depth of each tree to prevent overfitting.
-
-* **random_state = 42**
-
-  * Ensures reproducible results.
-
-* **n_jobs = -1**
-
-  * Utilizes all available CPU cores for faster training.
+This demonstrates the problem of overfitting.
 
 ---
 
-## 📊 Model Evaluation
+## ⚙️ Section 2: Regularization in Decision Trees
 
-After training, the model performance is evaluated using several metrics:
+Regularization helps control the complexity of a Decision Tree to reduce overfitting and improve generalization.
 
-* **Training Accuracy**
+### Hyperparameters
 
-  * Measures how well the model performs on the training dataset.
+### 1️⃣ max_depth
 
-* **Testing Accuracy**
+- Limits the maximum depth of the tree.
+- Smaller depth produces a simpler tree.
+- Helps prevent excessive splitting.
 
-  * Evaluates the model on unseen test data.
+### 2️⃣ min_samples_split
 
-* **Cross-validation Accuracy**
+- Specifies the minimum number of samples required to split an internal node.
+- Higher values reduce unnecessary splits.
 
-  * Measures the model's ability to generalize using multiple train-test splits.
+### 3️⃣ min_samples_leaf
 
-* **Predicted Probabilities**
-
-  * Estimates the probability of each passenger belonging to each class.
-
-* **Confusion Matrix**
-
-  * Displays correct and incorrect classifications, providing a detailed evaluation of prediction performance.
-
-The notebook demonstrates that Random Forest achieves strong performance while maintaining better generalization compared to a single Decision Tree.
+- Specifies the minimum number of samples required in a leaf node.
+- Prevents the creation of very small leaf nodes.
+- Helps improve model generalization.
 
 ---
 
-# 📈 Section 3: Feature Importance — Trees vs. Logistic Regression
+## 📊 Section 3: Hyperparameter Tuning
 
-One of the most powerful features of Random Forest is its ability to estimate **Feature Importance** using **Gini Importance (Mean Decrease in Impurity)**.
+Experimented with different Decision Tree depths ranging from 1 to 15.
 
-The notebook compares:
+### Process
 
-* Random Forest Feature Importance
-* Logistic Regression Coefficients
-
-A comparison table highlights which features contribute the most to predicting passenger survival.
-
-This analysis helps identify the most influential variables and improves the interpretability of the machine learning model.
-
----
-
-# 📊 Section 9: Grand Classifier Comparison
-
-The notebook compares the performance of three classification models:
-
-* **Logistic Regression**
-* **Tuned Decision Tree**
-* **Random Forest**
-
-Each model is evaluated using **testing accuracy** to determine which algorithm performs best on the Titanic Survival Prediction dataset.
-
-This comparison demonstrates the effectiveness of ensemble learning and helps in selecting the most suitable model for the classification task.
+- Trained a Decision Tree for each depth.
+- Calculated training accuracy.
+- Calculated testing accuracy.
+- Compared the performance of different tree depths.
+- Examined how tree depth affects model complexity and accuracy.
 
 ---
 
-# 📌 Summary
+## 📈 Section 4: Training vs Testing Accuracy
 
-Key concepts learned during this session include:
+Created a graph comparing training and testing accuracy for different tree depths.
 
-* Random Forest combines multiple Decision Trees to improve predictive performance.
-* Bootstrap Aggregation (Bagging) reduces model variance.
-* Random Feature Selection increases diversity among Decision Trees.
-* Majority Voting improves prediction reliability.
-* Feature Importance helps interpret model behavior.
-* Random Forest generally performs better than a single Decision Tree.
-* Comparing multiple machine learning models is essential before selecting the final classifier.
+### Observations
 
----
+- Shallow trees may underfit the data.
+- Increasing depth can improve performance initially.
+- Deep trees may memorize the training data.
+- Testing accuracy may decrease as overfitting increases.
 
-# 💡 Skills Learned
+### Bias-Variance Trade-off
 
-* Ensemble Learning
-* Random Forest Classifier
-* Bootstrap Aggregation (Bagging)
-* Random Feature Selection
-* Majority Voting
-* Feature Importance Analysis
-* Model Evaluation
-* Cross Validation
-* Confusion Matrix Analysis
-* Classifier Comparison
+| Model Complexity | Behavior |
+|---|---|
+| Low Complexity | High bias and possible underfitting |
+| Balanced Complexity | Better generalization |
+| High Complexity | High variance and possible overfitting |
 
 ---
 
-# 🛠️ Technologies Used
+## 📋 Section 5: Model Evaluation
 
-* Python
-* NumPy
-* Pandas
-* Matplotlib
-* Seaborn
-* Scikit-learn
-* Jupyter Notebook
+Evaluated the Decision Tree classifier using performance metrics.
+
+### Evaluation Metrics
+
+- Accuracy Score
+- Classification Report
+- Confusion Matrix
+
+These metrics help understand how well the model predicts survival and how many predictions are correct or incorrect.
 
 ---
 
-# ✅ Conclusion
+## 📈 Key Learnings
 
-Day 16 introduced **Random Forests**, one of the most powerful ensemble learning algorithms in Machine Learning. Through this session, I learned how combining multiple Decision Trees using bootstrap sampling and majority voting significantly improves prediction accuracy while reducing overfitting. I also explored feature importance analysis and compared Random Forest with Logistic Regression and Decision Tree models, gaining practical experience in selecting the most effective classification algorithm.
+- Deep Decision Trees can overfit training data.
+- Regularization helps control model complexity.
+- `max_depth` limits tree depth.
+- `min_samples_split` controls node splitting.
+- `min_samples_leaf` controls leaf size.
+- Hyperparameter tuning helps identify a suitable model configuration.
+- The bias-variance trade-off helps explain model performance.
+- Training and testing accuracy should be compared to assess generalization.
+
+---
+
+## 🛠️ Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
+
+---
+
+## 🎯 Skills Gained
+
+- Overfitting Analysis
+- Decision Tree Regularization
+- Hyperparameter Tuning
+- Bias-Variance Trade-off
+- Model Evaluation
+- Accuracy Comparison
+- Model Generalization
+
+---
+
+## ✅ Conclusion
+
+Day 16 focused on improving Decision Tree performance by understanding overfitting, regularization, and hyperparameter tuning. I experimented with different tree depths, compared training and testing accuracy, and explored model evaluation techniques. These concepts provide a foundation for advanced ensemble learning algorithms such as Random Forests.
