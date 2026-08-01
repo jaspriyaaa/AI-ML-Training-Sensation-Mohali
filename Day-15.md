@@ -1,25 +1,24 @@
-# 🌳 Day 15: Decision Trees
+
+# 🌳 Day 15: Decision Trees – Fundamentals & Implementation
 
 > **AI/ML Training Program – Day 15**
 >
-> Today, I learned the fundamentals of **Decision Trees**, a supervised machine learning algorithm widely used for classification and regression tasks. Using the Titanic Survival Prediction dataset, I explored how Decision Trees make predictions, how overfitting occurs, and how regularization techniques improve model performance.
-> 
+> Today, I learned the fundamentals of **Decision Trees**, a supervised machine learning algorithm used for classification and regression tasks. Using the Titanic Survival Prediction dataset, I explored how Decision Trees work, how they split data using Gini Impurity, and how to train and visualize a Decision Tree classifier.
+
 ---
 
-# 📌 Learning Objectives
+## 📌 Learning Objectives
 
-- Understand the working of Decision Trees.
-- Learn how Decision Trees split data.
-- Understand Gini Impurity.
+- Understand the fundamentals of Decision Trees.
+- Learn how Decision Trees make decisions.
+- Understand how data is split into smaller subsets.
+- Learn about Gini Impurity.
 - Train a Decision Tree classifier.
-- Visualize Decision Trees.
-- Prevent overfitting using regularization.
-- Tune Decision Tree hyperparameters.
-- Evaluate model performance.
+- Visualize the structure of a Decision Tree.
 
 ---
 
-# 📂 Dataset
+## 📂 Dataset
 
 **Dataset Used:** Titanic Survival Prediction Dataset
 
@@ -36,9 +35,9 @@
 
 ---
 
-# 🛠️ Section 0: Imports & Setup
+## 🛠️ Section 0: Imports & Setup
 
-The notebook begins by importing all required Python libraries.
+Imported the required Python libraries for data preprocessing, model training, visualization, and evaluation.
 
 ### Libraries Used
 
@@ -55,33 +54,29 @@ The notebook begins by importing all required Python libraries.
 - ConfusionMatrixDisplay
 - plot_tree
 
-These libraries are used for data preprocessing, visualization, model training, and evaluation.
-
 ---
 
-# 📊 Section 1: Load Data & Preprocessing
+## 📊 Section 1: Load Data & Preprocessing
 
-Before training the model, the dataset was cleaned and prepared.
+Prepared the Titanic dataset before training the model.
 
 ### Data Preprocessing Steps
 
 ### ✅ Handling Missing Values
 
-- Missing values in the **Age** column were filled using the **median**.
-- Missing values in the **Embarked** column were filled using the **mode**.
+- Filled missing values in the Age column using the median.
+- Filled missing values in the Embarked column using the mode.
 
 ### ✅ Encoding Categorical Features
 
-The **Sex** column was converted into numerical values.
-
+- Converted the Sex column into numerical values.
 - Male → 0
 - Female → 1
-
-A new feature named **IsFemale** was created.
+- Created a new feature named IsFemale.
 
 ### ✅ Feature Selection
 
-The following columns were selected as input features:
+Selected the following input features:
 
 - Pclass
 - Age
@@ -90,63 +85,58 @@ The following columns were selected as input features:
 - Parch
 - IsFemale
 
-The target variable was:
-
+**Target Variable:**
 - Survived
 
 ### ✅ Train-Test Split
 
-The dataset was divided into:
+- 80% Training Data
+- 20% Testing Data
 
-- **80% Training Data**
-- **20% Testing Data**
-
-This ensures that the model is evaluated on unseen data.
+The dataset was divided into training and testing sets to evaluate the model on unseen data.
 
 ---
 
-# 🌳 Section 2: How Decision Trees Split Data
+## 🌳 Section 2: How Decision Trees Split Data
 
-Decision Trees classify data by repeatedly splitting it into smaller subsets based on feature values.
+Decision Trees recursively divide the dataset into smaller subsets based on feature values to make predictions. The algorithm selects the split that produces the purest child nodes.
 
-The algorithm selects the split that produces the purest child nodes.
+### Gini Impurity
 
-## Gini Impurity
-
-Decision Trees use **Gini Impurity** to measure the quality of a split.
+Gini Impurity measures how mixed the classes are within a node.
 
 ### Formula
 
 \[
-Gini = 1 - \sum p_i^2
+Gini = 1 - \sum_{i=1}^{n} p_i^2
 \]
 
-where \(p_i\) represents the probability of each class.
+Where \(p_i\) represents the proportion of samples belonging to a particular class.
 
 ### Interpretation
 
 | Gini Value | Meaning |
-|------------|---------|
-| **0** | Pure node |
-| **0.5** | Maximum impurity |
+|---|---|
+| **0** | Pure node – all samples belong to one class |
+| **0.5** | Maximum impurity for a binary classification node |
 
-The Decision Tree always chooses the split that minimizes impurity.
+The Decision Tree selects the split that reduces impurity the most.
 
 ---
 
-# 🌲 Section 3: Training an Unconstrained Decision Tree
+## 🌲 Section 3: Training a Decision Tree Classifier
 
-An unconstrained Decision Tree was trained using:
+An unconstrained Decision Tree was trained using Scikit-learn.
 
 ```python
 DecisionTreeClassifier(random_state=42)
 ```
 
-No restrictions were placed on the tree depth.
+No restrictions were placed on the maximum tree depth.
 
 ### Model Evaluation
 
-The following metrics were calculated:
+The model was evaluated using:
 
 - Training Accuracy
 - Testing Accuracy
@@ -155,27 +145,17 @@ The following metrics were calculated:
 
 ### Observation
 
-Since there was no depth limit:
-
-- The tree became very deep.
-- Training accuracy became extremely high.
-- Testing accuracy decreased.
-
-This demonstrates **overfitting**, where the model memorizes the training data instead of learning meaningful patterns.
+- The tree grew without a depth restriction.
+- The model learned patterns from the training data.
+- The tree structure was examined to understand its complexity.
 
 ---
 
-# 🌿 Section 4: Visualizing Shallow Decision Trees
+## 🌿 Section 4: Decision Tree Visualization
 
-To improve interpretability, a shallow Decision Tree was created using:
+Created a shallow Decision Tree using `max_depth=3` and visualized its structure using `plot_tree()`.
 
-```python
-max_depth = 3
-```
-
-The notebook uses **plot_tree()** to visualize the model.
-
-The visualization displays:
+### Visualization Displays
 
 - Split feature
 - Gini impurity
@@ -185,73 +165,25 @@ The visualization displays:
 
 ### Benefits
 
-- Easy to understand
-- Easy to explain
-- Shows decision-making process
-- Highlights important features
+- Easy to understand and interpret.
+- Shows the decision-making process.
+- Helps understand how features influence predictions.
+- Makes the tree structure visually clear.
 
 ---
 
-# ⚙️ Section 5: Regularization — Tuning Tree Hyperparameters
+## 📈 Key Learnings
 
-Deep trees generally overfit the training data.
-
-To improve generalization, the notebook introduces regularization.
-
-## Hyperparameters
-
-### 1️⃣ max_depth
-
-Limits how deep the tree can grow.
-
-Lower values reduce model complexity.
-
----
-
-### 2️⃣ min_samples_split
-
-Defines the minimum number of samples required before splitting a node.
-
-Higher values reduce unnecessary splits.
-
----
-
-### 3️⃣ min_samples_leaf
-
-Defines the minimum number of samples required in each leaf node.
-
-This prevents the creation of very small leaf nodes.
-
----
-
-## Hyperparameter Tuning
-
-The notebook evaluates tree depths ranging from **1 to 15**.
-
-For each depth:
-
-- Model is trained.
-- Training accuracy is calculated.
-- Testing accuracy is calculated.
-
-The best depth is selected based on the highest testing accuracy.
-
-A graph comparing training and testing accuracy helps visualize the **bias-variance trade-off**.
-
----
-
-# 📈 Key Learnings
-
+- Decision Trees are supervised machine learning algorithms.
+- They can be used for classification and regression.
 - Decision Trees split data recursively.
-- Gini Impurity determines the best split.
-- Deep trees often overfit.
-- Regularization improves model generalization.
-- Tree visualization makes model interpretation easier.
-- Hyperparameter tuning helps achieve optimal performance.
+- Gini Impurity helps determine the quality of a split.
+- Decision Trees are easy to visualize and interpret.
+- Scikit-learn can be used to train Decision Tree classifiers.
 
 ---
 
-# 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - NumPy
@@ -263,18 +195,17 @@ A graph comparing training and testing accuracy helps visualize the **bias-varia
 
 ---
 
-# 📚 Skills Gained
+## 🎯 Skills Gained
 
 - Decision Tree Classification
 - Gini Impurity
-- Tree Visualization
-- Hyperparameter Tuning
-- Model Evaluation
-- Overfitting Analysis
 - Data Preprocessing
+- Tree Visualization
+- Model Training
+- Model Evaluation
 
 ---
 
-# ✅ Conclusion
+## ✅ Conclusion
 
-Day 15 focused on understanding **Decision Trees**, one of the most intuitive machine learning algorithms. The session covered data preprocessing, tree construction, visualization, overfitting, and hyperparameter tuning using the Titanic Survival Prediction dataset. These concepts provide a strong foundation for advanced ensemble techniques such as Random Forests.
+Day 15 focused on the fundamentals and implementation of Decision Trees using the Titanic Survival Prediction dataset. I learned about data preprocessing, Gini Impurity, model training, and tree visualization, building a foundation for understanding model complexity and optimization.
